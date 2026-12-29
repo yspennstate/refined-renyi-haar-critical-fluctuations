@@ -1,0 +1,390 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.06in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathtools,xcolor}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{27,68,94}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Yitzchak Shmalo},pdftitle={Gaussian fluctuations at the first strong subadditivity violation for refined Renyi entropy}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\st}{\widetilde S}
+\newcommand{\G}{\mathcal G}
+\newcommand{\wick}[1]{{:}#1{:}}
+\newcommand{\Code}[1]{\texttt{\detokenize{#1}}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title[Fluctuations at the first violation]{Gaussian fluctuations at the first strong subadditivity violation for refined R\'enyi entropy}
+\author{Yitzchak Shmalo}
+\thanks{Work done while in research partnership with Axia (BRAG Research Partnership).}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{29 December 2026}
+\keywords{Refined R\'enyi entropy, strong subadditivity, random pure states, second order fluctuations, Wishart matrices}
+\subjclass[2020]{Primary 81P45, 60B20; Secondary 60F05, 46L54}
+\begin{document}
+\begin{abstract}
+Take a Haar random pure state on four systems of dimensions $d,m,d,m$ and replace each marginal by its normalized $p$th power. The strong subadditivity defect of the resulting entropies tends, as $m\to\infty$, to a constant which changes sign at one order $P(d)$. We find its fluctuations there. At the order $P(d)+s/m$ the defect multiplied by $m$ converges to a normal variable whose variance is given by a convergent series. In particular the probability of a violation at the order $P(d)$ tends to one half, the transition has width $1/m$, and the first violating order of the sample has a normal limit law at the same scale. The input is a central limit theorem for the four overlapping marginals: in the basis of shifted Chebyshev polynomials their limiting covariance is diagonal in the degree $j$, and two marginals which differ in $k$ small factors are correlated with weight $d^{-k(j-1)}$.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+For a density matrix $\rho$ and $p>0$ put
+\[
+ \rho_{[p]}=\frac{\rho^p}{\Tr\rho^p},\qquad
+ \st_p(\rho)=-\Tr\rho_{[p]}\log\rho_{[p]} .
+\]
+This is the refined R\'enyi entropy of Dong \cite{Dong}. Grimaldi and Headrick \cite{GH} asked which entropy inequalities known from holography hold for typical states. Let $\psi$ be a Haar unit vector on systems $ABCO$ of dimensions $d,m,d,e$, and let
+\begin{equation}\label{eq:defect}
+ \Delta_{p,d,m,e}=\st_p(AB)+\st_p(BC)-\st_p(B)-\st_p(ABC),
+\end{equation}
+where each term is computed from the reduced state of $\psi$. We write $\Delta_{p,d,m}$ when $e=m$. At $p=1$ this is the strong subadditivity defect, which is nonnegative \cite{LR}.
+
+For $0<c\le1$ let $\nu_c$ be the Marchenko--Pastur law of ratio $c$ and mean one \cite{MP}, supported on $[(1-\sqrt c)^2,(1+\sqrt c)^2]$, and set
+\begin{equation}\label{eq:profile}
+ M_p(c)=\int x^p\,\nu_c(\mathrm dx),\qquad \phi_p(c)=(1-p\partial_p)\log M_p(c),\qquad
+ \G_p(t)=-|t|+\phi_p(e^{-2|t|}).
+\end{equation}
+By the limit law for induced states \cite{MP,Nechita}, $\Delta_{p,d,m}$ tends in probability to
+\[
+ G_d(p)=2\{\G_p(0)-\G_p(\log d)\}.
+\]
+It was shown in \cite[Theorem 1.1]{First} that for every $d>1$ the function $G_d$ is strictly decreasing and has one zero $P(d)$, with $P(d)$ strictly increasing in $d$. The value $P(2)=4.188812110056\ldots$ is the order below which no sequence of dimensions keeps a violation of fixed size \cite[Theorem 1.2]{First}, and the first violating order of the sample,
+\begin{equation}\label{eq:tau}
+ \tau_m=\inf\{p>0:\Delta_{p,d,m}<0\text{ for some integer }d\ge2\},
+\end{equation}
+converges to $P(2)$ almost surely \cite[Theorem 9.1]{First}. At $p=P(d)$ the limit $G_d(p)$ vanishes, so the sign of $\Delta_{p,d,m}$ is decided by its fluctuations. The same paper asks for the limiting probability of a violation at this order and for the width of the window around it.
+
+The four reductions in \eqref{eq:defect} come from one vector. A union bound carries the law of large numbers through but says nothing about their correlations, and adding the four variances as if the reductions were independent gives a wrong answer. For one marginal the second order theory is classical: Cabanal-Duvillard \cite{CD}, Mingo and Nica \cite{MN} and Kusalik, Mingo and Speicher \cite{KMS} showed that shifted Chebyshev polynomials diagonalize the covariance of traces of a complex Wishart matrix. The first order joint law of all marginals of a random tensor, with some factors of fixed dimension, was found by Dartois, Lionni and Nechita \cite{DLN}; see also \cite{DMN} for flattenings. What is needed here is the covariance between traces of different marginals. It has a simple form in the same basis. Overlapping matrices have been treated before. For submatrices of a Wigner matrix, Borodin \cite[Proposition~3]{Bor} showed that Chebyshev traces of different degrees are uncorrelated in the limit, and that the covariance for equal degrees carries the normalized overlap raised to the degree. For Wishart matrices built on overlapping rectangles, Dumitriu and Paquette \cite[Proposition~1.2]{DuP} computed the limiting covariance of linear statistics. The four marginals here are not blocks of one matrix but different reshapings of one tensor, and the weight $d^{-(j-1)|S\triangle T|}$ comes from Lemma~\ref{lem:pair}.
+
+Let $S\subseteq\{A,C\}$. The \emph{cut} $S$ is the bipartition of $ABCO$ with $B$ and $S$ on one side. The four cuts $\emptyset,\{A\},\{C\},\{A,C\}$ are $B$, $AB$, $BC$ and $ABC$. Let $n_S\le k_S$ be the two side dimensions, $c_S=n_S/k_S$, and let $W_S$ be $n_S$ times the reduced density matrix on the smaller side, computed with a standard complex Gaussian vector $Z$ in place of $\psi$ and divided by $n_Sk_S$ in place of normalizing: if $Z_S$ is the $n_S\times k_S$ matrix of coefficients of $Z$, then $W_S=Z_SZ_S^*/k_S$. Define
+\[
+ a_j(f;c)=\frac1\pi\int_0^\pi f(1+c+2\sqrt c\cos\theta)\cos j\theta\dd\theta .
+\]
+Let $e=e_m$ with $e/m\to1$, so that $c_S$ tends to $d^{-2}$ for $S=\emptyset,\{A,C\}$ and to $1$ for the other two cuts. From now on $c_S$ denotes this limit.
+
+\begin{theorem}\label{thm:four}
+Fix $d\ge1$. Let $f_S$ be functions on $[0,\infty)$ with continuous derivatives of polynomial growth. Then the vector $\big(\Tr f_S(W_S)-\E\Tr f_S(W_S)\big)_S$ converges in law to a centred Gaussian vector with
+\begin{equation}\label{eq:cov}
+ \lim\Cov\big(\Tr f_S(W_S),\Tr f_T(W_T)\big)=\sum_{j\ge1}j\,d^{-(j-1)|S\triangle T|}\,a_j(f_S;c_S)\,a_j(f_T;c_T).
+\end{equation}
+\end{theorem}
+
+For $S=T$ this is the Wishart covariance of \cite{CD,KMS}. The factor $d^{-(j-1)|S\triangle T|}$ is what two cuts lose when they disagree on $|S\triangle T|$ of the small factors.
+
+To state the consequence for the defect, fix an integer $d\ge2$, put $P=P(d)$, and let
+\begin{equation}\label{eq:F}
+ F_c(x)=\frac{\big(1+P\,\partial_p\log M_P(c)\big)x^P-P\,x^P\log x}{M_P(c)},
+\end{equation}
+\[
+ \alpha_j=a_j(F_{d^{-2}};d^{-2}),\qquad\beta_j=a_j(F_1;1),\qquad
+ \kappa_d=\G_P''(0)-\G_P''(\log d).
+\]
+Define
+\begin{equation}\label{eq:sigma}
+ \sigma_d^2=\sum_{j\ge2}j\Big\{(1+d^{1-j})^2\Big(\alpha_j-\frac{\beta_j}d\Big)^2+(1-d^{1-j})^2\Big(\alpha_j+\frac{\beta_j}d\Big)^2\Big\}.
+\end{equation}
+
+\begin{theorem}\label{thm:window}
+Fix $d\ge2$ and real numbers $s,\lambda$. Let $p_m=P(d)+s/m+o(1/m)$ and let $e_m=m+\lambda\sqrt m+o(\sqrt m)$ be integers. Then
+\[
+ m\,\Delta_{p_m,d,m,e_m}\ \to\ \mathcal N\Big(sG_d'(P(d))+\tfrac14\lambda^2\kappa_d,\ \sigma_d^2\Big)
+\]
+in law, where $\mathcal N(\mu,v)$ is the normal law with mean $\mu$ and variance $v$, and $\sigma_d^2>0$. More precisely,
+\begin{equation}\label{eq:lower}
+ \sigma_d^2\ge 36\Big(1-\frac1d\Big)^2\frac{P^4}{d^2(P+2)^4},\qquad P=P(d).
+\end{equation}
+\end{theorem}
+
+Integrating the inequality $\partial_p\G_p'(t)>0$ of \cite[Lemma 3.1]{First} over $0<t<\log d$ shows that $G_d'(P(d))<0$. Hence the following holds.
+
+\begin{corollary}\label{cor:prob}
+Under the hypotheses of Theorem~\ref{thm:window},
+\[
+ \Prb\{\Delta_{p_m,d,m,e_m}<0\}\to\Phi\Big(\frac{s\,|G_d'(P(d))|-\lambda^2\kappa_d/4}{\sigma_d}\Big),
+\]
+where $\Phi$ is the standard normal distribution function. At $p=P(d)$ and $e=m$ the limit is $1/2$. Moreover $\kappa_d>0$, so an imbalance $e-m$ of order $\sqrt m$ lowers the probability of a violation at $P(d)$ below one half.
+\end{corollary}
+
+\begin{theorem}\label{thm:first}
+The first violating order \eqref{eq:tau} satisfies
+\[
+ m\,\big(\tau_m-P(2)\big)\ \to\ \mathcal N\Big(0,\ \frac{\sigma_2^2}{G_2'(P(2))^2}\Big)
+\]
+in law.
+\end{theorem}
+
+Numerically $\sigma_2^2=4.04642129065693\ldots$ and $G_2'(P(2))=-0.0380060751\ldots$, so the standard deviation of $m(\tau_m-P(2))$ is close to $52.9$. The terms $j=2,3,4,5$ of \eqref{eq:sigma} contribute $1.0143$, $2.5087$, $0.5156$ and $0.0077$. The term $j=1$ is absent because the first coefficient of \eqref{eq:F} vanishes for every cut. Table~\ref{tab:values} lists further values.
+
+\begin{table}[ht]
+\caption{The crossing order, the limiting variance of $m\Delta$ there, the slope of the limiting defect, and the standard deviation of the normal limit of $m$ times the displacement of the crossing. Floating point values.}\label{tab:values}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & $P(d)$ & $\sigma_d^2$ & $G_d'(P(d))$ & $\sigma_d/|G_d'(P(d))|$\\
+\midrule
+$2$ & $4.188812$ & $4.04642$ & $-0.038006$ & $52.93$\\
+$3$ & $4.913907$ & $3.99893$ & $-0.083259$ & $24.02$\\
+$4$ & $5.641516$ & $3.64718$ & $-0.112803$ & $16.93$\\
+$8$ & $8.254408$ & $2.75976$ & $-0.149273$ & $11.13$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:density} compares the normal law of Theorem~\ref{thm:window} with samples, and with the law one would get from four uncorrelated cuts, whose variance is $9.118$. Figure~\ref{fig:window} shows the transition of Corollary~\ref{cor:prob}. For the sizes shown the shift $s/m$ in the order is not small when $|s|$ is large, and the approach to the limit is slow there.
+
+\begin{figure}[ht]
+\centering
+\input{fig-histogram}
+\caption{Density of $m\,\Delta_{P(2),2,m}$: a histogram of $1200$ sampled states with $m=128$, the normal law of variance $\sigma_2^2$, and the normal law with the variance obtained by treating the four cuts as uncorrelated.}\label{fig:density}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{fig-window}
+\caption{Probability of a violation at the order $P(2)+s/m$. The curve is the limit in Corollary~\ref{cor:prob} with $\lambda=0$. The marks are fractions among $20000$, $6000$ and $1200$ sampled states with $m=16,48,128$, shown where the order exceeds $0.3$.}\label{fig:window}
+\end{figure}
+
+Section~\ref{sec:cov} proves Theorem~\ref{thm:four}: each shifted Chebyshev trace agrees in $L^2$ with its highest Wiener chaos, and the pairing of two such chaoses is a count of permutations. Section~\ref{sec:mean} shows that the means of the entropy observables are close enough to their Marchenko--Pastur values, using one Gaussian integration by parts identity. Section~\ref{sec:proofs} combines the two.
+
+\section{The covariance of the four cuts}\label{sec:cov}
+Throughout, $Z$ is a standard complex Gaussian vector in $\C^d\otimes\C^m\otimes\C^d\otimes\C^e$, with $\E|Z_i|^2=1$, and $e/m\to1$. The reduced states of $\psi=Z/\|Z\|$ have the nonzero spectra of $W_S$ up to scaling.
+
+\subsection*{Gaussian limit}
+Take traces $\Tr W_{S_i}^{l_i}$, $i=1,\ldots,r$, let $l=\sum l_i$, and let $\gamma\in\mathfrak S_l$ be the product of $r$ disjoint cycles of lengths $l_i$. For each of the four factors $\lambda\in\{B,O,A,C\}$ let $\gamma_\lambda$ be the product of those cycles $i$ for which $\lambda$ is on the first side of the cut $S_i$ (the side containing $B$). By the Wick formula, and since nonzero traces do not depend on which side is traced,
+\[
+ \E\prod_{i=1}^r\Tr(Z_{S_i}Z_{S_i}^*)^{l_i}=\sum_{\pi\in\mathfrak S_l}\ \prod_\lambda (\dim\lambda)^{\#(\gamma_\lambda\pi)},
+\]
+where $\#$ counts cycles, $\gamma_B=\gamma$ and $\gamma_O$ is the identity. The weight factorizes over the orbits of the group generated by $\gamma$ and $\pi$, so the joint cumulant of the $r$ traces is the sum over those $\pi$ for which this group is transitive. For such $\pi$ one has $\#\pi+\#(\gamma\pi)\le l+2-r$, and the factors $A,C$ contribute a bounded amount. Since $k_S$ is of order $m$, the cumulant of the traces of $W_{S_i}^{l_i}$ is $O(m^{2-r})$. Hence the centred traces of polynomials are jointly Gaussian in the limit.
+
+\subsection*{The highest chaos}
+Polynomials in $Z$ and $\overline Z$ decompose orthogonally into the complex Wiener chaoses. Let $\wick{\Tr W_S^j}$ be the component of $\Tr W_S^j$ of bidegree $(j,j)$, its Wick ordered form. Put
+\[
+ U_{j,c}(x)=2T_j\Big(\frac{x-1-c}{2\sqrt c}\Big),
+\]
+with $T_j$ the Chebyshev polynomial of the first kind. Then $U_{j,c}(1+c+2\sqrt c\cos\theta)=2\cos j\theta$, the leading coefficient of $U_{j,c}$ is $c^{-j/2}$, and
+\begin{equation}\label{eq:expand}
+ f=a_0(f;c)+\sum_{j\ge1}a_j(f;c)\,U_{j,c}
+\end{equation}
+for every polynomial $f$, a finite sum.
+
+\begin{lemma}\label{lem:pair}
+For all cuts $S,T$ and $j\ge1$,
+\[
+ \E\big[\wick{\Tr W_S^j}\ \wick{\Tr W_T^j}\big]\to j\,(c_Sc_T)^{j/2}\,d^{-(j-1)|S\triangle T|}.
+\]
+\end{lemma}
+\begin{proof}
+Both factors are real. Write $\Tr(Z_SZ_S^*)^j$ as a sum of products $\prod_{t=1}^jZ_{u_t}\overline{Z_{v_t}}$, where the multi-index $v_t$ agrees with $u_{t+1}$ in the factors on the first side of $S$ and with $u_t$ in the others. Thus $v_t$ agrees with $u_{\alpha_\lambda(t)}$ in the factor $\lambda$, with $\alpha_\lambda$ the $j$-cycle $\gamma$ or the identity. For $T$ the variables are $u',v'$ and the permutations are $\beta_\lambda$. The expectation of a product of two Wick ordered monomials is the sum over pairings between them: $u_t=v'_{\sigma(t)}$ and $u'_t=v_{\tau(t)}$ with $\sigma,\tau\in\mathfrak S_j$. Counting the free indices in each factor gives
+\[
+ \E\big[\wick{\Tr(Z_SZ_S^*)^j}\,\wick{\Tr(Z_TZ_T^*)^j}\big]=\sum_{\sigma,\tau}\prod_\lambda(\dim\lambda)^{\#(\alpha_\lambda\tau\beta_\lambda\sigma)}.
+\]
+The factor $B$ has $\alpha=\beta=\gamma$ and the factor $O$ has $\alpha=\beta=\mathrm{id}$, so they give $m^{\#(\gamma\tau\gamma\sigma)}e^{\#(\tau\sigma)}$. Both exponents are at most $j$. Both equal $j$ exactly when $\sigma=\tau^{-1}$ and $\tau\gamma\tau^{-1}=\gamma^{-1}$, and there are $j$ such $\tau$. For each of them a factor $\lambda\in\{A,C\}$ has $\#(\alpha_\lambda\tau\beta_\lambda\tau^{-1})=j$ if $\lambda$ lies in both or neither of $S,T$, since the permutation is then the identity, and $1$ if it lies in exactly one, since the permutation is then $\gamma$ or $\gamma^{-1}$. The total power of $d$ is therefore $2j-(j-1)|S\triangle T|$. Finally $k_S=(1+o(1))\,md\,c_S^{-1/2}$. Dividing by $(k_Sk_T)^j$, the $j$ leading terms give the stated limit and all other terms are $O(1/m)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+The component of $\Tr U_{j,c_S}(W_S)$ of bidegree $(j,j)$ is $c_S^{-j/2}\wick{\Tr W_S^j}$, because lower powers have none. Orthogonality of the chaoses gives
+\[
+ \Var\Tr U_{j,c_S}(W_S)=\E\big(c_S^{-j/2}\wick{\Tr W_S^j}\big)^2+\E R_{j,S}^2,
+\]
+where $R_{j,S}$ collects the other nonconstant components. The left side tends to $j$ by \cite[Theorem 1]{KMS} (see also \cite{CD,MN}), and so does the first term on the right by Lemma~\ref{lem:pair}. Hence
+\begin{equation}\label{eq:chaos}
+ \Tr U_{j,c_S}(W_S)-\E\Tr U_{j,c_S}(W_S)=c_S^{-j/2}\,\wick{\Tr W_S^j}+o_{L^2}(1).
+\end{equation}
+Chaoses of different bidegrees are orthogonal, so \eqref{eq:expand}, \eqref{eq:chaos} and Lemma~\ref{lem:pair} give \eqref{eq:cov} for polynomials. Gaussianity was shown above.
+
+For general $f$ we use the Gaussian Poincar\'e inequality,
+\begin{equation}\label{eq:poincare}
+ \Var\Tr f(W_S)\le\frac{2}{k_S}\,\E\Tr\big(W_Sf'(W_S)^2\big).
+\end{equation}
+Choose polynomials $q$ with $q'\to f'$ uniformly on $[0,5]$. The right side of \eqref{eq:poincare} for $f-q$ is at most $2c_S\sup_{[0,5]}x|f'-q'|^2$ plus a tail over eigenvalues above $5$. The limiting spectrum lies in $[0,4]$ and all moments converge, so for fixed $q$ the tail tends to zero. Both sides of \eqref{eq:cov} are therefore continuous under this approximation; for the right side note that $\sum_jj\,a_j(f;c)^2\le C\sup_{[0,4]}|f'|^2$.
+\end{proof}
+
+\section{The means}\label{sec:mean}
+In this section $W=GG^*/k$, where $G$ is an $n\times k$ matrix of independent standard complex Gaussians, $n\le k$, $c=n/k$, and $\mu$ is the empirical spectral measure of $W$.
+
+\begin{lemma}\label{lem:bias}
+For every $K\ge3$ there is $C_K$, independent of $n\le k$, such that for $p\in[3,K]$
+\[
+ \Big|\E\int x^p\dd\mu-M_p(c)\Big|\le\frac{C_K}{n^2},\qquad
+ \Big|\E\int x^p\log x\dd\mu-\partial_pM_p(c)\Big|\le\frac{C_K}{n^{4/3}}.
+\]
+\end{lemma}
+\begin{proof}
+For integers $i\ge0$ the genus expansion gives $\beta_i:=\E\int x^i\dd\mu-M_i(c)=O(n^{-2})$: in $\E\Tr(GG^*)^i=\sum_{\pi\in\mathfrak S_i}n^{\#(\gamma\pi)}k^{\#\pi}$ the terms with $\#\pi+\#(\gamma\pi)=i+1$ give $nk^iM_i(c)$ and the others have $\#\pi+\#(\gamma\pi)\le i-1$. All constants below are uniform in $c\in(0,1]$.
+
+For $t>0$ let $R_j=\int x^j/(x+t)\dd\mu$, let $r_j$ be the same integral against $\nu_c$, and $B_j=\E R_j-r_j$. Gaussian integration by parts gives, for $g(x)=x^j/(x+t)$,
+\begin{equation}\label{eq:loop}
+ \E\int(x-1+c)\,g(x)\,\mu(\mathrm dx)=c\,\E\iint\frac{xg(x)-yg(y)}{x-y}\,\mu(\mathrm dx)\,\mu(\mathrm dy).
+\end{equation}
+For $j=0$ this reads $1=(t+1-c)\E R_0+ct\,\E R_0^2$. The same identity holds for $\nu_c$ without expectations. Subtracting,
+\[
+ B_0\,\big(t+1-c+ct(\E R_0+r_0)\big)=-ct\Var R_0 .
+\]
+Hence $B_0\le0$, and $|B_0|\le\Var R_0/r_0$. By \eqref{eq:poincare} and $x(x+t)^{-4}\le t^{-2}(x+t)^{-1}$ we get $\Var R_0\le 2\E R_0/(nkt^2)$. As $\E R_0\le r_0$, this gives
+\begin{equation}\label{eq:B0}
+ |B_0(t)|\le\frac{2}{nk\,t^2}\qquad(t>0).
+\end{equation}
+
+Let $j\ge2$ and $t\le1$. Iterating $R_j=\int x^{j-1}\dd\mu-tR_{j-1}$ gives $B_j=\sum_{i=0}^{j-1}(-t)^{j-1-i}\beta_i+(-t)^jB_0$, which is $O_j(n^{-2})$ by \eqref{eq:B0}.
+
+For $t\ge1$ we show $|B_j|\le C_j/(n^2t)$ by induction, the case $j=0$ being \eqref{eq:B0}. Put $L_l=\int x^l\dd\mu$ and $M_l=M_l(c)$. For $j\ge1$, \eqref{eq:loop} can be written
+\[
+ \E L_j=(t+1)\E R_j+c\sum_{l=1}^{j-1}\E[R_{j-l}L_l]+ct\,\E[R_0R_j].
+\]
+Subtracting the identity for $\nu_c$ gives
+\begin{align*}
+ (t+1+ct\,r_0)B_j={}&\beta_j-c\sum_{l=1}^{j-1}\big\{\Cov(R_{j-l},L_l)+\E R_{j-l}\,\beta_l+B_{j-l}M_l\big\}\\
+ &-ct\big\{\Cov(R_0,R_j)+B_0\,\E R_j\big\}.
+\end{align*}
+By \eqref{eq:poincare}, $\Var L_l=O(n^{-2})$, $\Var R_j=O(n^{-2}t^{-2})$ for $j\ge1$ and $\Var R_0=O(n^{-2}t^{-4})$, while $\E R_j=O(t^{-1})$. With the induction hypothesis every term on the right is $O(n^{-2})$, and the factor on the left is at least $t$.
+
+Thus $|B_j(t)|\le C_j/(n^2(1+t))$ for all $t>0$ and $j\ge2$. Now let $p=a+\theta$ with $a\ge2$ an integer and $0<\theta<1$. From
+\[
+ x^p=\frac{\sin\pi\theta}{\pi}\int_0^\infty t^{\theta-1}\frac{x^{a+1}}{x+t}\dd t
+\]
+we obtain
+\[
+ \Big|\E\int x^p\dd\mu-M_p(c)\Big|\le\frac{\sin\pi\theta}{\pi}\int_0^\infty t^{\theta-1}|B_{a+1}(t)|\dd t\le\frac{C_K}{n^2},
+\]
+because $\int_0^\infty t^{\theta-1}(1+t)^{-1}\dd t=\pi/\sin\pi\theta$. By continuity this holds for all $p\in[2,K+1]$.
+
+Finally let $\beta(p)=\E\int x^p\dd\mu-M_p(c)$. Its third derivative is bounded on $[2,K+1]$ uniformly in $n$ and $k$. With $h=n^{-2/3}$ and $p\in[3,K]$,
+\[
+ \beta'(p)=\frac{\beta(p+h)-\beta(p-h)}{2h}+O(h^2)=O(n^{-4/3}).\qedhere
+\]
+\end{proof}
+
+\section{The defect near the crossing}\label{sec:proofs}
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Let $\mu_S$ be the empirical spectral measure of $W_S$ and let $c_{S,m}=n_S/k_S$ be the actual ratio. Since $\st_p$ does not change when the spectrum is rescaled,
+\[
+ \st_p(S)=\log n_S+(1-p\,\partial_p)\log\int x^p\dd\mu_S .
+\]
+By \eqref{eq:poincare} the integrals $\int x^p\dd\mu_S$ and $\int x^p\log x\dd\mu_S$ deviate from their means by $O_\Prb(1/m)$, uniformly for $p$ near $P=P(d)>4$, and by Lemma~\ref{lem:bias} the means are within $o(1/m)$ of the values for $\nu_{c_{S,m}}$. A Taylor expansion of $\log L-pL'/L$ in the pair $(L,L')=\big(\int x^p\dd\mu_S,\int x^p\log x\dd\mu_S\big)$ therefore gives
+\[
+ m\big(\st_{p_m}(S)-\log n_S-\phi_{p_m}(c_{S,m})\big)=\frac{m}{n_S}\big(\Tr F_{S,m}(W_S)-\E\Tr F_{S,m}(W_S)\big)+o_\Prb(1),
+\]
+where $F_{S,m}$ is \eqref{eq:F} with $p_m$ and $c_{S,m}$ in place of $P$ and $c$. By \eqref{eq:poincare} we may replace $F_{S,m}$ by its limit $F_{c_S}$. Here $m/n_S\to1/h_S$ with $h_\emptyset=h_{AC}=1$ and $h_A=h_C=d$.
+
+Put $\varepsilon_S=+1$ for $S=\{A\},\{C\}$ and $-1$ otherwise. The deterministic part of $\Delta$ is $D(p_m,u_m)=\sum_S\varepsilon_S\{\log n_S+\phi_{p_m}(c_{S,m})\}$, and with $u_m=\frac12\log(m/e_m)$ one checks from \eqref{eq:profile} that
+\[
+ D(p,u)=2\,\G_p(u)-\G_p(u-\log d)-\G_p(u+\log d).
+\]
+The function $\G_p$ is even. It is twice continuously differentiable for $p>1$: by Gauss's formula $M_p'(1)/M_p(1)=(p-1)/2$ for the derivative in $c$, so that $\G_p'(0+)=0$, and the nonanalytic part of $M_p(e^{-2t})$ at $t=0$ is $O(t^{2p+1})$. Also $D(p,0)=G_d(p)$, $D$ is even in $u$, and $u_m^2=\lambda^2/(4m)+o(1/m)$. Hence
+\[
+ m\,D(p_m,u_m)\to sG_d'(P)+\tfrac14\lambda^2\kappa_d .
+\]
+Altogether
+\[
+ m\,\Delta_{p_m,d,m,e_m}=mD(p_m,u_m)+\sum_S\frac{\varepsilon_S}{h_S}\big(\Tr F_{c_S}(W_S)-\E\Tr F_{c_S}(W_S)\big)+o_\Prb(1),
+\]
+and Theorem~\ref{thm:four} gives a normal limit with variance
+\[
+ \sum_{j\ge1}j\sum_{S,T}d^{-(j-1)|S\triangle T|}v_j(S)v_j(T),\qquad v_j(S)=\frac{\varepsilon_S}{h_S}\,a_j(F_{c_S};c_S).
+\]
+
+It remains to evaluate it. Integrating by parts, $a_1(f;c)=\sqrt c\int xf'(x)\,\nu_c(\mathrm dx)$. For $f=F_c$ one has
+\[
+ F_c'(x)=\frac{P^2x^{P-1}\big(\partial_p\log M_P(c)-\log x\big)}{M_P(c)},
+\]
+so $\int xF_c'\dd\nu_c=0$ and $v_1=0$. For $j\ge2$, $v_j$ takes the values $-\alpha_j$ at $\emptyset$ and $\{A,C\}$ and $\beta_j/d$ at $\{A\}$ and $\{C\}$. The matrix $d^{-(j-1)|S\triangle T|}$ is the tensor square of $\big(\begin{smallmatrix}1&\rho\\\rho&1\end{smallmatrix}\big)$ with $\rho=d^{1-j}$. Its eigenvectors are the four characters of $\{A,C\}$, with eigenvalues $(1+\rho)^2$, $(1-\rho)^2$ and twice $1-\rho^2$. The vector $v_j$ is orthogonal to the last two, and the quadratic form equals
+\[
+ (1+\rho)^2\big(\alpha_j-\beta_j/d\big)^2+(1-\rho)^2\big(\alpha_j+\beta_j/d\big)^2 .
+\]
+This is \eqref{eq:sigma}.
+
+For $j=2$, two integrations by parts and $\int xF_c'\dd\nu_c=0$ give
+\[
+ a_2(F_c;c)=\frac12\int x^2F_c'(x)\,\nu_c(\mathrm dx)=-\frac{P^2}{2}\,\partial_p\Big(\frac{M_{p+1}(c)}{M_p(c)}\Big)\Big|_{p=P}.
+\]
+The derivative is the covariance of $x$ and $\log x$ under the law proportional to $x^P\nu_c(\mathrm dx)$, which is positive. So $\alpha_2,\beta_2<0$. At $c=1$ one has $M_{p+1}/M_p=2(2p+1)/(p+2)$, whence $\beta_2=-3P^2/(P+2)^2$. Keeping only $j=2$ in \eqref{eq:sigma}, and using $(1+1/d)^2\ge(1-1/d)^2$,
+\[
+ \sigma_d^2\ge 4\Big(1-\frac1d\Big)^2\Big(\alpha_2^2+\frac{\beta_2^2}{d^2}\Big)\ge4\Big(1-\frac1d\Big)^2\frac{\beta_2^2}{d^2},
+\]
+which is \eqref{eq:lower}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:prob}]
+The limit law has a positive variance, which gives the probabilities. For the sign of $\kappa_d$, note that $P=P(d)$ exceeds $2+\sqrt3$. For such orders \cite[Lemma 6.1]{First} and its proof give a point $a>0$ such that $\G_P$ increases on $[0,a]$, decreases on $[a,\infty)$ and has $\G_P''<0$ there. Since $\G_P'(0)=0$, the first property gives $\G_P''(0)\ge0$. Since $\G_P(0)=\G_P(\log d)$, the point $\log d$ lies beyond $a$, so $\G_P''(\log d)<0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:first}]
+Fix $P(2)<b<P(3)$. By \cite[Theorem 9.1]{First}, almost surely for all large $m$ the gap $\Delta_{p,2,m}$ is positive for $p<\tau_m$ and negative for $\tau_m<p\le b$. Therefore, for every real $s$ and with $p_m=P(2)+s/m$,
+\[
+ \Prb\{m(\tau_m-P(2))>s\}=\Prb\{\Delta_{p_m,2,m}>0\}+o(1).
+\]
+By Theorem~\ref{thm:window} the right side tends to the probability that a normal variable with mean $sG_2'(P(2))$ and variance $\sigma_2^2$ is positive, which is $\Prb\{\mathcal N(0,\sigma_2^2/G_2'(P(2))^2)>s\}$.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{The first correction.} Find the term of order $1/m$ in $\Prb\{\Delta_{P(d),d,m}<0\}-\tfrac12$. The expansion used here stops at an $o_\Prb(1)$ remainder in $m\Delta$, and Lemma~\ref{lem:bias} bounds the bias of the logarithmic observable only by $m^{-4/3}$, so neither the mean correction nor the skewness is identified.
+\item \emph{All four dimensions.} The first violating order with outer dimensions at least two and an arbitrary environment dimension also converges to $P(2)$ \cite[Theorem 10.1]{First}. What is its limit law? Every environment dimension $e$ with $e-m$ of order $\sqrt m$ is a competitor, the states for different $e$ can be coupled in different ways, and Theorem~\ref{thm:window} treats one $e$ at a time.
+\item \emph{Growing outer dimensions.} What replaces Theorem~\ref{thm:window} when $d\to\infty$ with $m$? The count in Lemma~\ref{lem:pair} keeps the leading power of $m$ with $d$ fixed. When $d$ grows, further permutations compete with the $j$ alignments, and $P(d)$ grows like a multiple of $d$, so the observables change with $m$ as well.
+\item \emph{Other tensor laws.} Does \eqref{eq:cov} hold for tensors with independent entries which are not Gaussian? The proof uses the orthogonality of Wiener chaoses. For general entries the fourth cumulant enters the covariance of a single cut, and the cuts share the same entries.
+\item \emph{Other inequalities.} Monogamy of mutual information involves seven cuts, some of which keep $B$ and $O$ on the same side. Those have side ratios tending to zero, and neither \eqref{eq:cov} nor Lemma~\ref{lem:pair} applies to them. What are the fluctuations of the monogamy defect at the order where its limit changes sign?
+\end{enumerate}
+
+\section*{Code and data availability}
+The repository holding this paper has the programs. \Code{certify_variance.py} encloses $\sigma_2^2$ in an interval of length $10^{-21}$ with rational arithmetic, \Code{check_series.py} computes Table~\ref{tab:values} by quadrature, and \Code{monte_carlo.py} and \Code{figures.py} sample random states and draw the two figures. They are written in Python with NumPy and SciPy, apart from the certificate, which needs only the standard library. The computations play no role in the proofs.
+
+\section*{Acknowledgments}
+The question about typical states is due to Grimaldi and Headrick \cite{GH}, and the refined entropy to Dong \cite{Dong}. The diagonalization of the Wishart covariance used here is due to Cabanal-Duvillard \cite{CD}, Mingo and Nica \cite{MN} and Kusalik, Mingo and Speicher \cite{KMS}. Research notes and checks were shared through Math Brain and the Brain framework.
+
+\section*{Funding}
+The research program was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Google Cloud provided computational resources to the program through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI in mathematical research. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. OpenAI Codex proved the limit law at the crossing order and proposed the covariance formula \eqref{eq:cov} and the imbalance window. Anthropic Claude checked those arguments, replaced the proof of the estimate for the means and of the positivity of the variance by the ones given here, deduced the law of the first violating order, wrote the text and the programs for the table and the figures. Codex wrote the interval certificate. The diagonalization results credited above are those of the authors cited. Checks by AI systems do not constitute external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Bor} A.~Borodin, CLT for spectra of submatrices of Wigner random matrices, \emph{Moscow Mathematical Journal} \textbf{14} (2014), 29--38. \href{https://arxiv.org/abs/1010.0898}{arXiv:1010.0898}.
+\bibitem{CD} T. Cabanal-Duvillard, Fluctuations de la loi empirique de grandes matrices al\'eatoires, \emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques} \textbf{37} (2001), 373--402. \href{https://doi.org/10.1016/S0246-0203(00)01071-2}{doi:10.1016/S0246-0203(00)01071-2}.
+\bibitem{DLN} S. Dartois, L. Lionni and I. Nechita, On the joint distribution of the marginals of multipartite random quantum states, \emph{Random Matrices: Theory and Applications} \textbf{9} (2020), 2050010. \href{https://arxiv.org/abs/1808.08554}{arXiv:1808.08554}.
+\bibitem{DMN} S. Dartois, C. Male and I. Nechita, The $\mathfrak S_k$-circular limit of random tensor flattenings, 2023. \href{https://arxiv.org/abs/2307.11439}{arXiv:2307.11439}.
+\bibitem{Dong} X. Dong, The gravity dual of R\'enyi entropy, \emph{Nature Communications} \textbf{7} (2016), 12472. \href{https://arxiv.org/abs/1601.06788}{arXiv:1601.06788}.
+\bibitem{DuP} I.~Dumitriu and E.~Paquette, Spectra of overlapping Wishart matrices and the Gaussian free field, \emph{Random Matrices: Theory and Applications} \textbf{7} (2018), 1850003. \href{https://arxiv.org/abs/1410.7268}{arXiv:1410.7268}.
+\bibitem{GH} G. Grimaldi and M. Headrick, Holographic entropy inequalities \& typical states, 2026. \href{https://arxiv.org/abs/2610.33905}{arXiv:2610.33905}.
+\bibitem{KMS} T. Kusalik, J. A. Mingo and R. Speicher, Orthogonal polynomials and fluctuations of random matrices, \emph{Journal f\"ur die reine und angewandte Mathematik} \textbf{604} (2007), 1--46. \href{https://arxiv.org/abs/math/0503169}{arXiv:math/0503169}.
+\bibitem{LR} E. H. Lieb and M. B. Ruskai, Proof of the strong subadditivity of quantum-mechanical entropy, \emph{Journal of Mathematical Physics} \textbf{14} (1973), 1938--1941. \href{https://doi.org/10.1063/1.1666274}{doi:10.1063/1.1666274}.
+\bibitem{MP} V. A. Marchenko and L. A. Pastur, Distribution of eigenvalues for some sets of random matrices, \emph{Mathematics of the USSR-Sbornik} \textbf{1} (1967), 457--483. \href{https://doi.org/10.1070/SM1967v001n04ABEH001994}{doi:10.1070/SM1967v001n04ABEH001994}.
+\bibitem{MN} J. A. Mingo and A. Nica, Annular noncrossing permutations and partitions, and second-order asymptotics for random matrices, \emph{International Mathematics Research Notices} \textbf{2004}, 1413--1460. \href{https://arxiv.org/abs/math/0303312}{arXiv:math/0303312}.
+\bibitem{Nechita} I. Nechita, Asymptotics of random density matrices, \emph{Annales Henri Poincar\'e} \textbf{8} (2007), 1521--1538. \href{https://arxiv.org/abs/quant-ph/0702154}{arXiv:quant-ph/0702154}.
+\bibitem{First} Y. Shmalo, \emph{The first strong subadditivity violation for refined R\'enyi entropy in Haar random states}, preprint, version 2, 29 December 2026. \href{https://github.com/yspennstate/refined-renyi-haar-strong-subadditivity/tree/5d37a10bdf70197a9ac0d4568d69b0eae6ab815d}{github.com/yspennstate/refined-renyi-haar-strong-subadditivity}, commit 5d37a10.
+\end{thebibliography}
+
+\appendix
+\section{Notation}
+\begin{center}\small
+\begin{tabular}{@{}l p{0.62\linewidth} l@{}}
+\toprule
+Symbol & Meaning & First use\\
+\midrule
+$\rho_{[p]},\st_p$ & normalized power of a state and its entropy & \S\ref{sec:intro}\\
+$\Delta_{p,d,m,e}$ & strong subadditivity defect & \eqref{eq:defect}\\
+$\nu_c,M_p,\phi_p,\G_p$ & Marchenko--Pastur law, its moment, correction and profile & \eqref{eq:profile}\\
+$G_d,P(d)$ & limiting defect and its zero & \S\ref{sec:intro}\\
+$\tau_m$ & first violating order of the sample & \eqref{eq:tau}\\
+$S$, $n_S,k_S,c_S,W_S$ & cut, its side dimensions, their ratio and rescaled state & \S\ref{sec:intro}\\
+$a_j(f;c)$ & cosine coefficient on the support of $\nu_c$ & \S\ref{sec:intro}\\
+$F_c,\alpha_j,\beta_j$ & derivative of the entropy and its coefficients & \eqref{eq:F}\\
+$\kappa_d,\sigma_d^2$ & imbalance curvature and limiting variance & \eqref{eq:sigma}\\
+$\wick{\cdot}$, $U_{j,c}$ & highest chaos and shifted Chebyshev polynomial & \S\ref{sec:cov}\\
+$\mu$, $R_j,r_j,B_j$ & spectral measure, resolvent moments and their bias & \S\ref{sec:mean}\\
+$\varepsilon_S,h_S$ & sign of the cut in the defect and limit of $n_S/m$ & \S\ref{sec:proofs}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
