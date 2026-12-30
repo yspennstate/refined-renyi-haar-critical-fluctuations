@@ -1,7 +1,7 @@
 """Data and vector figures for the paper.
 
 figures.py sample   draws Haar states; stores m*Delta at p = P(2) and the fraction negative at P(2)+s/m
-figures.py plot     writes fig-histogram.pdf and fig-window.pdf
+figures.py plot     writes fig-histogram.tex and fig-window.tex
 """
 import math
 import os
