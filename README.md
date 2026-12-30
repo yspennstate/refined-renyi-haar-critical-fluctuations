@@ -1,5 +1,7 @@
 # Gaussian fluctuations at the first strong subadditivity violation for refined Rényi entropy
 
+Paper: [critical-fluctuations.pdf](critical-fluctuations.pdf)
+
 Yitzchak Shmalo
 
 For a Haar random pure state on four systems of dimensions d, m, d, m, the strong subadditivity
